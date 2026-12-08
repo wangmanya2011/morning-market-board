@@ -1,0 +1,163 @@
+{
+  "headline": "美股隔夜行情速览",
+  "date": "12/8 周二",
+  "updated_at": "2026-12-08 09:53",
+  "indices": [
+    {
+      "name": "标普500",
+      "sym": "^GSPC",
+      "pct": -1.02
+    },
+    {
+      "name": "纳斯达克",
+      "sym": "^IXIC",
+      "pct": -1.49
+    },
+    {
+      "name": "道琼斯",
+      "sym": "^DJI",
+      "pct": -0.67
+    },
+    {
+      "name": "费城半导体",
+      "sym": "^SOX",
+      "pct": -3.96
+    }
+  ],
+  "mag7": [
+    {
+      "name": "特斯拉",
+      "sym": "TSLA",
+      "pct": -3.32
+    },
+    {
+      "name": "英伟达",
+      "sym": "NVDA",
+      "pct": -7.81
+    },
+    {
+      "name": "亚马逊",
+      "sym": "AMZN",
+      "pct": -1.65
+    },
+    {
+      "name": "谷歌",
+      "sym": "GOOGL",
+      "pct": -2.17
+    },
+    {
+      "name": "苹果",
+      "sym": "AAPL",
+      "pct": -0.28
+    },
+    {
+      "name": "微软",
+      "sym": "MSFT",
+      "pct": -3.66
+    },
+    {
+      "name": "Meta",
+      "sym": "META",
+      "pct": -0.29
+    }
+  ],
+  "chips": [
+    {
+      "name": "西部数据",
+      "sym": "WDC",
+      "pct": -4.24
+    },
+    {
+      "name": "美光",
+      "sym": "MU",
+      "pct": -4.47
+    },
+    {
+      "name": "AMD",
+      "sym": "AMD",
+      "pct": -8.01
+    },
+    {
+      "name": "Arm",
+      "sym": "ARM",
+      "pct": -10.15
+    },
+    {
+      "name": "博通",
+      "sym": "AVGO",
+      "pct": -7.82
+    }
+  ],
+  "crypto_china": [
+    {
+      "name": "Coinbase",
+      "sym": "COIN",
+      "pct": -6.22
+    },
+    {
+      "name": "携程",
+      "sym": "TCOM",
+      "pct": 0.05
+    },
+    {
+      "name": "拼多多",
+      "sym": "PDD",
+      "pct": -1.63
+    },
+    {
+      "name": "比特币",
+      "sym": "BTC",
+      "pct": 1.31
+    },
+    {
+      "name": "中概金龙",
+      "sym": "PGJ",
+      "pct": -0.98
+    }
+  ],
+  "assets": [
+    {
+      "name": "现货黄金",
+      "price": "3,803",
+      "pct": 0.52,
+      "chg_text": "+0.52%",
+      "note": ""
+    },
+    {
+      "name": "现货白银",
+      "price": "45.60",
+      "pct": -0.17,
+      "chg_text": "-0.17%",
+      "note": ""
+    },
+    {
+      "name": "WTI 原油",
+      "price": "81.05",
+      "pct": -2.53,
+      "chg_text": "-2.53%",
+      "note": ""
+    },
+    {
+      "name": "布伦特原油",
+      "price": "89.41",
+      "pct": -2.42,
+      "chg_text": "-2.42%",
+      "note": ""
+    },
+    {
+      "name": "10Y 美债",
+      "price": "5.004%",
+      "pct": -1.8,
+      "chg_text": "-1.8bp",
+      "note": ""
+    },
+    {
+      "name": "比特币",
+      "price": "46,810",
+      "pct": 1.31,
+      "chg_text": "+1.31%",
+      "note": ""
+    }
+  ],
+  "summary": "行情数据已更新，AI 摘要生成暂时超时或异常（list indices must be integers or slices, not str）。"
+}
