@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 import requests
 import yfinance as yf
 
-# 1. 配置各板块标的（Anthropic 未上市，此处替换为博通 AVGO，也可按需改为 TSM）
+# 1. 配置各板块标的
 GROUPS = {
     "indices": [
         ("标普500", "^GSPC"),
@@ -32,7 +32,7 @@ GROUPS = {
         ("Coinbase", "COIN"),
         ("携程", "TCOM"),
         ("拼多多", "PDD"),
-        ("中概金龙", "^HXC"),
+        ("中概金龙", "PGJ"),  # 使用 PGJ (景顺金龙中国ETF) 替代 ^HXC，Yahoo Finance 数据更稳定
     ]
 }
 
@@ -46,25 +46,46 @@ ASSETS = [
 
 def fetch_yf_data():
     all_symbols = [sym for grp in GROUPS.values() for _, sym in grp] + [a[1] for a in ASSETS]
-    df = yf.download(all_symbols, period="5d", interval="1d", progress=False)["Close"]
-    
     stats = {}
+
     for sym in all_symbols:
-        series = df[sym].dropna()
-        prev_val = float(series.iloc[-2])
-        curr_val = float(series.iloc[-1])
-        pct = ((curr_val - prev_val) / prev_val) * 100
-        diff_bp = (curr_val - prev_val) * 100  # 10Y美债基点变化
-        stats[sym] = {"price": curr_val, "pct": pct, "diff_bp": diff_bp}
+        try:
+            ticker = yf.Ticker(sym)
+            hist = ticker.history(period="5d")
+            closes = hist["Close"].dropna()
+
+            if len(closes) >= 2:
+                prev_val = float(closes.iloc[-2])
+                curr_val = float(closes.iloc[-1])
+            elif len(closes) == 1:
+                curr_val = float(closes.iloc[-1])
+                prev_val = float(ticker.fast_info.get("previousClose") or curr_val)
+            else:
+                curr_val = float(ticker.fast_info["lastPrice"])
+                prev_val = float(ticker.fast_info["previousClose"])
+
+            pct = ((curr_val - prev_val) / prev_val) * 100 if prev_val else 0.0
+            diff_bp = (curr_val - prev_val) * 100
+            stats[sym] = {"price": curr_val, "pct": pct, "diff_bp": diff_bp}
+        except Exception as e:
+            print(f"Warning: failed to fetch {sym}: {e}")
+            stats[sym] = {"price": 0.0, "pct": 0.0, "diff_bp": 0.0}
+
     return stats
 
 def fetch_btc():
-    url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true"
-    res = requests.get(url, timeout=10).json()
-    return {
-        "price": res["bitcoin"]["usd"],
-        "pct": res["bitcoin"]["usd_24h_change"]
-    }
+    try:
+        url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true"
+        res = requests.get(url, timeout=10).json()
+        return {
+            "price": res["bitcoin"]["usd"],
+            "pct": res["bitcoin"]["usd_24h_change"]
+        }
+    except Exception:
+        # 备用走 Yahoo Finance BTC-USD
+        t = yf.Ticker("BTC-USD").history(period="5d")["Close"].dropna()
+        curr, prev = float(t.iloc[-1]), float(t.iloc[-2])
+        return {"price": curr, "pct": ((curr - prev) / prev) * 100}
 
 def fetch_top_news(symbols):
     headlines = []
@@ -81,8 +102,8 @@ def fetch_top_news(symbols):
 
 def generate_ai_summary(market_snapshot, news_text):
     api_key = os.getenv("LLM_API_KEY")
-    base_url = os.getenv("LLM_BASE_URL", "https://api.deepseek.com/v1")
-    model = os.getenv("LLM_MODEL", "deepseek-chat")
+    base_url = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
+    model = os.getenv("LLM_MODEL", "gemini-2.5-flash")
 
     if not api_key:
         return {
@@ -113,26 +134,33 @@ def generate_ai_summary(market_snapshot, news_text):
   }}
 }}
 """
-    resp = requests.post(
-        f"{base_url}/chat/completions",
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        json={
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.3
-        },
-        timeout=30
-    ).json()
+    try:
+        resp = requests.post(
+            f"{base_url}/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            json={
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.3
+            },
+            timeout=30
+        ).json()
 
-    content = resp["choices"][0]["message"]["content"].strip()
-    content = content.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-    return json.loads(content)
+        content = resp["choices"][0]["message"]["content"].strip()
+        content = content.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        return json.loads(content)
+    except Exception as e:
+        print(f"LLM Error: {e}")
+        return {
+            "headline": "美股隔夜行情速览",
+            "summary": f"行情数据已更新，AI 摘要生成暂时超时或异常（{e}）。",
+            "asset_notes": {}
+        }
 
 def main():
     stats = fetch_yf_data()
     btc = fetch_btc()
 
-    # 组装各分组数据
     result = {}
     all_equities = []
     for grp_name, items in GROUPS.items():
