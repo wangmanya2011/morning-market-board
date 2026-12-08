@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美股晚间复盘 · 晨间看板</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --green: #188038;
+      --red: #b3261e;
+      --gold-grad: linear-gradient(135deg, #f3c65f 0%, #e5a93c 100%);
+      --text-main: #1f2328;
+      --text-sub: #656d76;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .board {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    /* 顶部深蓝横幅 */
+    .header {
+      background: linear-gradient(135deg, #10498a 0%, #1d6bc2 100%);
+      color: #fff;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+    }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: right;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge .date { opacity: 0.85; font-size: 11px; margin-top: 2px; }
+
+    .content { padding: 18px 20px 24px; }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #24292f;
+      margin: 16px 0 10px;
+    }
+    .section-title:first-child { margin-top: 0; }
+
+    /* 通用网格 */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    @media (max-width: 560px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-7 { grid-template-columns: repeat(4, 1fr); }
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .header h1 { font-size: 20px; }
+    }
+
+    /* 涨跌色块 */
+    .tile {
+      border-radius: 8px;
+      padding: 10px 6px;
+      text-align: center;
+      color: #fff;
+    }
+    .tile.up { background: var(--green); }
+    .tile.down { background: var(--red); }
+    .tile .name { font-size: 12px; opacity: 0.92; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tile .pct { font-size: 15px; font-weight: 700; }
+
+    /* 大类资产卡片 */
+    .asset-card {
+      background: #f6f8fa;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .asset-card.highlight { background: var(--gold-grad); color: #2b1d04; }
+    .asset-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-sub); }
+    .asset-card.highlight .asset-top { color: #4a3308; font-weight: 600; }
+    .asset-mid { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 4px; }
+    .asset-val { font-size: 18px; font-weight: 800; }
+    .asset-chg { font-size: 13px; font-weight: 700; }
+    .asset-chg.up { color: var(--green); }
+    .asset-chg.down { color: var(--red); }
+    .asset-note { font-size: 11px; color: var(--text-sub); }
+    .asset-card.highlight .asset-note { color: #5c400a; }
+
+    /* 异动核心逻辑 */
+    .logic-box {
+      margin-top: 18px;
+      background: #fdf3f2;
+      border-left: 4px solid var(--red);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .logic-title { font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
+    .logic-text { font-size: 13.5px; line-height: 1.65; color: #24292f; }
+
+    .footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed #d0d7de;
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="board" id="app">
+    <div style="padding: 40px; text-align: center; color: #666;">正在加载最新隔夜数据...</div>
+  </div>
+
+  <script>
+    function renderTiles(items) {
+      return items.map(item => {
+        const isUp = item.pct >= 0;
+        const sign = isUp ? '+' : '';
+        return `
+          <div class="tile ${isUp ? 'up' : 'down'}">
+            <div class="name">${item.name}</div>
+            <div class="pct">${sign}${item.pct.toFixed(2)}%</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAssets(items) {
+      return items.map((item, idx) => {
+        const isUp = item.pct >= 0;
+        const sign = isUp ? '+' : '';
+        const unit = item.unit || '%';
+        const chgText = item.chg_text || `${sign}${item.pct.toFixed(2)}${unit}`;
+        return `
+          <div class="asset-card ${idx === 0 ? 'highlight' : ''}">
+            <div class="asset-top"><span>${item.name}</span></div>
+            <div class="asset-mid">
+              <span class="asset-val">${item.price}</span>
+              <span class="asset-chg ${isUp ? 'up' : 'down'}">${chgText}</span>
+            </div>
+            <div class="asset-note">${item.note || ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    fetch('./data.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('app').innerHTML = `
+          <div class="header">
+            <h1>${data.headline}</h1>
+            <div class="badge">
+              <div>美股晚间复盘</div>
+              <div class="date">${data.date}</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="section-title">美股指数</div>
+            <div class="grid-4">${renderTiles(data.indices)}</div>
+
+            <div class="section-title">美股七姐妹</div>
+            <div class="grid-7">${renderTiles(data.mag7)}</div>
+
+            <div class="section-title">芯片·存储</div>
+            <div class="grid-5">${renderTiles(data.chips)}</div>
+
+            <div class="section-title">加密·中概</div>
+            <div class="grid-5">${renderTiles(data.crypto_china)}</div>
+
+            <div class="section-title">大类资产</div>
+            <div class="grid-3">${renderAssets(data.assets)}</div>
+
+            <div class="logic-box">
+              <div class="logic-title">异动核心逻辑</div>
+              <div class="logic-text">${data.summary}</div>
+            </div>
+
+            <div class="footer">
+              <span>数据源：Yahoo Finance / CoinGecko / 财经快讯</span>
+              <span>更新时间：${data.updated_at}</span>
+            </div>
+          </div>
+        `;
+      })
+      .catch(err => {
+        document.getElementById('app').innerHTML = `<div style="padding:40px;color:#b3261e;">数据加载失败，请确认 data.json 已生成。</div>`;
+      });
+  </script>
+</body>
+</html>
