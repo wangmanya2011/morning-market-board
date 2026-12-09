@@ -1,151 +1,119 @@
 {
-  "updated_at": "2026-12-10 07:43:29",
-  "headline": "行情数据已正常更新",
-  "summary": "行情数据已更新，AI 摘要生成暂时超时或异常（404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions）。",
-  "items": [
+  "headline": "巨头分化存储芯片飙升，美债回落黄金强势走高",
+  "date": "2026-12-10",
+  "updated_at": "2026-12-10 07:51:18",
+  "indices": [
     {
-      "symbol": "^GSPC",
       "name": "标普 500",
-      "category": "index",
-      "price": 7258.07,
-      "change": 0.99,
-      "change_pct": 0.01
+      "pct": 0.01
     },
     {
-      "symbol": "^IXIC",
       "name": "纳斯达克",
-      "category": "index",
-      "price": 24063.38,
-      "change": 37.27,
-      "change_pct": 0.16
+      "pct": 0.16
     },
     {
-      "symbol": "^DJI",
       "name": "道琼斯",
-      "category": "index",
-      "price": 50735.17,
-      "change": -3.63,
-      "change_pct": -0.01
+      "pct": -0.01
     },
     {
-      "symbol": "^RUT",
       "name": "罗素 2000",
-      "category": "index",
-      "price": 2734.85,
-      "change": 18.36,
-      "change_pct": 0.68
-    },
-    {
-      "symbol": "^VIX",
-      "name": "恐慌指数 VIX",
-      "category": "index",
-      "price": 20.73,
-      "change": -1.1,
-      "change_pct": -5.04
-    },
-    {
-      "symbol": "^TNX",
-      "name": "10年期美债收益率",
-      "category": "index",
-      "price": 4.94,
-      "change": -0.07,
-      "change_pct": -1.34
-    },
-    {
-      "symbol": "NVDA",
-      "name": "英伟达 (NVDA)",
-      "category": "stock",
-      "price": 132.82,
-      "change": 2.96,
-      "change_pct": 2.28
-    },
-    {
-      "symbol": "AAPL",
-      "name": "苹果 (AAPL)",
-      "category": "stock",
-      "price": 352.27,
-      "change": -1.78,
-      "change_pct": -0.5
-    },
-    {
-      "symbol": "MSFT",
-      "name": "微软 (MSFT)",
-      "category": "stock",
-      "price": 457.89,
-      "change": -18.99,
-      "change_pct": -3.98
-    },
-    {
-      "symbol": "GOOGL",
-      "name": "谷歌 (GOOGL)",
-      "category": "stock",
-      "price": 282.54,
-      "change": -2.01,
-      "change_pct": -0.71
-    },
-    {
-      "symbol": "AMZN",
-      "name": "亚马逊 (AMZN)",
-      "category": "stock",
-      "price": 257.55,
-      "change": -1.88,
-      "change_pct": -0.72
-    },
-    {
-      "symbol": "META",
-      "name": "Meta (META)",
-      "category": "stock",
-      "price": 651.17,
-      "change": -9.45,
-      "change_pct": -1.43
-    },
-    {
-      "symbol": "TSLA",
-      "name": "特斯拉 (TSLA)",
-      "category": "stock",
-      "price": 349.02,
-      "change": -15.68,
-      "change_pct": -4.3
-    },
-    {
-      "symbol": "TSM",
-      "name": "台积电 (TSM)",
-      "category": "stock",
-      "price": 341.43,
-      "change": 3.79,
-      "change_pct": 1.12
-    },
-    {
-      "symbol": "GC=F",
-      "name": "现货黄金",
-      "category": "commodity",
-      "price": 3856.9,
-      "change": 59.8,
-      "change_pct": 1.57
-    },
-    {
-      "symbol": "CL=F",
-      "name": "WTI 原油",
-      "category": "commodity",
-      "price": 82.29,
-      "change": 0.0,
-      "change_pct": 0.0
-    },
-    {
-      "symbol": "DX-Y.NYB",
-      "name": "美元指数",
-      "category": "commodity",
-      "price": 104.58,
-      "change": -0.16,
-      "change_pct": -0.15
-    },
-    {
-      "symbol": "BTC-USD",
-      "name": "比特币 (BTC)",
-      "category": "commodity",
-      "price": 50579.32,
-      "change": 3281.8,
-      "change_pct": 6.94
+      "pct": 0.68
     }
-  ]
+  ],
+  "mag7": [
+    {
+      "name": "苹果",
+      "pct": -0.5
+    },
+    {
+      "name": "微软",
+      "pct": -3.98
+    },
+    {
+      "name": "英伟达",
+      "pct": 2.28
+    },
+    {
+      "name": "谷歌",
+      "pct": -0.71
+    },
+    {
+      "name": "亚马逊",
+      "pct": -0.72
+    },
+    {
+      "name": "Meta",
+      "pct": -1.43
+    },
+    {
+      "name": "特斯拉",
+      "pct": -4.3
+    }
+  ],
+  "chips": [
+    {
+      "name": "台积电",
+      "pct": 1.12
+    },
+    {
+      "name": "博通",
+      "pct": 1.39
+    },
+    {
+      "name": "AMD",
+      "pct": 4.51
+    },
+    {
+      "name": "美光科技",
+      "pct": 11.11
+    },
+    {
+      "name": "西部数据",
+      "pct": 5.56
+    }
+  ],
+  "crypto_china": [
+    {
+      "name": "比特币",
+      "pct": 6.93
+    },
+    {
+      "name": "Coinbase",
+      "pct": 8.84
+    },
+    {
+      "name": "中概互联ETF",
+      "pct": -0.09
+    },
+    {
+      "name": "阿里巴巴",
+      "pct": 0.69
+    },
+    {
+      "name": "拼多多",
+      "pct": -0.03
+    }
+  ],
+  "assets": [
+    {
+      "name": "10Y 美债收益率",
+      "price": "4.94%",
+      "pct": -6.7,
+      "chg_text": "-6.7 bps",
+      "note": "无风险利率锚"
+    },
+    {
+      "name": "COMEX 黄金",
+      "price": "$3,861.4",
+      "pct": 1.69,
+      "note": "避险与降息预期"
+    },
+    {
+      "name": "WTI 原油",
+      "price": "$82.35",
+      "pct": 0.07,
+      "note": "通胀与能源定价"
+    }
+  ],
+  "summary": "隔夜美股指数涨跌互现，罗素小盘相对占优。科技巨头内部深度分化，特斯拉与微软显著调整拖累情绪，英伟达则逆势走高，美光带动存储与算力硬件全线爆发成为核心主线。中概资产表现平淡，加密板块受资金追捧大涨。宏观层面，10年期美债收益率明显回落近7个基点，流动性预期缓和叠加避险需求促使金价强劲冲高，油价横盘，市场呈现出权重大盘滞涨、资金向高景气半导体和弹性资产扩散的轮动格局。"
 }
