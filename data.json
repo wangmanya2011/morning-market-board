@@ -1,163 +1,151 @@
 {
-  "headline": "美股隔夜行情速览",
-  "date": "12/10 周四",
-  "updated_at": "2026-12-10 07:35",
-  "indices": [
+  "updated_at": "2026-12-10 07:43:29",
+  "headline": "行情数据已正常更新",
+  "summary": "行情数据已更新，AI 摘要生成暂时超时或异常（404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions）。",
+  "items": [
     {
-      "name": "标普500",
-      "sym": "^GSPC",
-      "pct": 0.01
+      "symbol": "^GSPC",
+      "name": "标普 500",
+      "category": "index",
+      "price": 7258.07,
+      "change": 0.99,
+      "change_pct": 0.01
     },
     {
+      "symbol": "^IXIC",
       "name": "纳斯达克",
-      "sym": "^IXIC",
-      "pct": 0.16
+      "category": "index",
+      "price": 24063.38,
+      "change": 37.27,
+      "change_pct": 0.16
     },
     {
+      "symbol": "^DJI",
       "name": "道琼斯",
-      "sym": "^DJI",
-      "pct": -0.01
+      "category": "index",
+      "price": 50735.17,
+      "change": -3.63,
+      "change_pct": -0.01
     },
     {
-      "name": "费城半导体",
-      "sym": "^SOX",
-      "pct": 3.29
-    }
-  ],
-  "mag7": [
-    {
-      "name": "特斯拉",
-      "sym": "TSLA",
-      "pct": -4.3
+      "symbol": "^RUT",
+      "name": "罗素 2000",
+      "category": "index",
+      "price": 2734.85,
+      "change": 18.36,
+      "change_pct": 0.68
     },
     {
-      "name": "英伟达",
-      "sym": "NVDA",
-      "pct": 2.28
+      "symbol": "^VIX",
+      "name": "恐慌指数 VIX",
+      "category": "index",
+      "price": 20.73,
+      "change": -1.1,
+      "change_pct": -5.04
     },
     {
-      "name": "亚马逊",
-      "sym": "AMZN",
-      "pct": -0.72
+      "symbol": "^TNX",
+      "name": "10年期美债收益率",
+      "category": "index",
+      "price": 4.94,
+      "change": -0.07,
+      "change_pct": -1.34
     },
     {
-      "name": "谷歌",
-      "sym": "GOOGL",
-      "pct": -0.71
+      "symbol": "NVDA",
+      "name": "英伟达 (NVDA)",
+      "category": "stock",
+      "price": 132.82,
+      "change": 2.96,
+      "change_pct": 2.28
     },
     {
-      "name": "苹果",
-      "sym": "AAPL",
-      "pct": -0.5
+      "symbol": "AAPL",
+      "name": "苹果 (AAPL)",
+      "category": "stock",
+      "price": 352.27,
+      "change": -1.78,
+      "change_pct": -0.5
     },
     {
-      "name": "微软",
-      "sym": "MSFT",
-      "pct": -3.98
+      "symbol": "MSFT",
+      "name": "微软 (MSFT)",
+      "category": "stock",
+      "price": 457.89,
+      "change": -18.99,
+      "change_pct": -3.98
     },
     {
-      "name": "Meta",
-      "sym": "META",
-      "pct": -1.43
-    }
-  ],
-  "chips": [
-    {
-      "name": "西部数据",
-      "sym": "WDC",
-      "pct": 5.56
+      "symbol": "GOOGL",
+      "name": "谷歌 (GOOGL)",
+      "category": "stock",
+      "price": 282.54,
+      "change": -2.01,
+      "change_pct": -0.71
     },
     {
-      "name": "美光",
-      "sym": "MU",
-      "pct": 11.11
+      "symbol": "AMZN",
+      "name": "亚马逊 (AMZN)",
+      "category": "stock",
+      "price": 257.55,
+      "change": -1.88,
+      "change_pct": -0.72
     },
     {
-      "name": "AMD",
-      "sym": "AMD",
-      "pct": 4.51
+      "symbol": "META",
+      "name": "Meta (META)",
+      "category": "stock",
+      "price": 651.17,
+      "change": -9.45,
+      "change_pct": -1.43
     },
     {
-      "name": "Arm",
-      "sym": "ARM",
-      "pct": 5.03
+      "symbol": "TSLA",
+      "name": "特斯拉 (TSLA)",
+      "category": "stock",
+      "price": 349.02,
+      "change": -15.68,
+      "change_pct": -4.3
     },
     {
-      "name": "博通",
-      "sym": "AVGO",
-      "pct": 1.39
-    }
-  ],
-  "crypto_china": [
-    {
-      "name": "Coinbase",
-      "sym": "COIN",
-      "pct": 8.84
+      "symbol": "TSM",
+      "name": "台积电 (TSM)",
+      "category": "stock",
+      "price": 341.43,
+      "change": 3.79,
+      "change_pct": 1.12
     },
     {
-      "name": "携程",
-      "sym": "TCOM",
-      "pct": 1.44
-    },
-    {
-      "name": "拼多多",
-      "sym": "PDD",
-      "pct": -0.03
-    },
-    {
-      "name": "比特币",
-      "sym": "BTC",
-      "pct": 6.22
-    },
-    {
-      "name": "中概金龙",
-      "sym": "PGJ",
-      "pct": 0.74
-    }
-  ],
-  "assets": [
-    {
+      "symbol": "GC=F",
       "name": "现货黄金",
-      "price": "3,853",
-      "pct": 1.48,
-      "chg_text": "+1.48%",
-      "note": ""
+      "category": "commodity",
+      "price": 3856.9,
+      "change": 59.8,
+      "change_pct": 1.57
     },
     {
-      "name": "现货白银",
-      "price": "47.06",
-      "pct": 4.75,
-      "chg_text": "+4.75%",
-      "note": ""
-    },
-    {
+      "symbol": "CL=F",
       "name": "WTI 原油",
-      "price": "82.33",
-      "pct": 0.05,
-      "chg_text": "+0.05%",
-      "note": ""
+      "category": "commodity",
+      "price": 82.29,
+      "change": 0.0,
+      "change_pct": 0.0
     },
     {
-      "name": "布伦特原油",
-      "price": "88.13",
-      "pct": -2.89,
-      "chg_text": "-2.89%",
-      "note": ""
+      "symbol": "DX-Y.NYB",
+      "name": "美元指数",
+      "category": "commodity",
+      "price": 104.58,
+      "change": -0.16,
+      "change_pct": -0.15
     },
     {
-      "name": "10Y 美债",
-      "price": "4.937%",
-      "pct": -6.7,
-      "chg_text": "-6.7bp",
-      "note": ""
-    },
-    {
-      "name": "比特币",
-      "price": "50,378",
-      "pct": 6.22,
-      "chg_text": "+6.22%",
-      "note": ""
+      "symbol": "BTC-USD",
+      "name": "比特币 (BTC)",
+      "category": "commodity",
+      "price": 50579.32,
+      "change": 3281.8,
+      "change_pct": 6.94
     }
-  ],
-  "summary": "行情数据已更新，AI 摘要生成暂时超时或异常（list indices must be integers or slices, not str）。"
+  ]
 }
