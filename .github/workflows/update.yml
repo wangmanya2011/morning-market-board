@@ -2,8 +2,9 @@ name: Update Market Dashboard
 
 on:
   schedule:
-    # 每天 UTC 22:15 = 北京时间次日 06:15（仅周二至周六执行，对应美股周一至周五收盘）
-    - cron: '15 22 * * 1-5'
+    # 北京时间周二至周六 05:37 和 06:17 双保险触发（对应美股周一至周五收盘）
+    - cron: '37 21 * * 1-5'
+    - cron: '17 22 * * 1-5'
   workflow_dispatch: # 支持在 GitHub 页面手动点击立即运行测试
 
 permissions:
