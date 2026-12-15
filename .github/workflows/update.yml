@@ -3,8 +3,11 @@ name: Update Market Dashboard
 on:
   schedule:
     # 北京时间周二至周六 05:37 和 06:17 双保险触发（对应美股周一至周五收盘）
-    - cron: '37 21 * * 1-5'
-    - cron: '17 22 * * 1-5'
+    - cron: '7 21 * * 1-5'
+    # 北京时间 05:43（冷门分钟，避开半点/整点拥堵）
+    - cron: '43 21 * * 1-5'
+    # 北京时间 06:11（兜底补跑）
+    - cron: '11 22 * * 1-5'
   workflow_dispatch: # 支持在 GitHub 页面手动点击立即运行测试
 
 permissions:
