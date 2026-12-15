@@ -1,23 +1,24 @@
 name: Update Market Dashboard
 
 on:
-  schedule:
-    # 北京时间周二至周六 05:37 和 06:17 双保险触发（对应美股周一至周五收盘）
-    - cron: '7 21 * * 1-5'
-    # 北京时间 05:43（冷门分钟，避开半点/整点拥堵）
-    - cron: '43 21 * * 1-5'
-    # 北京时间 06:11（兜底补跑）
-    - cron: '11 22 * * 1-5'
-  workflow_dispatch: # 支持在 GitHub 页面手动点击立即运行测试
+  workflow_dispatch:
+  # 既然已配置 Cloudflare Workers 定时触发，可注释掉以下原生 schedule 避免重复撞车
+  # schedule:
+  #   - cron: '37 21 * * 1-5'
+
+# 同一时间只允许运行一个任务，后续触发自动排队等待
+concurrency:
+  group: update-market-board
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  update-data:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -26,19 +27,27 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install yfinance requests
+        run: |
+          python -m pip install --upgrade pip
+          pip install yfinance requests
 
-      - name: Fetch market data & generate summary
+      - name: Fetch market data and generate AI summary
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: python fetch_data.py
 
-      - name: Commit and push data.json
+      - name: Commit and push updated data.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git diff --staged --quiet || git commit -m "chore: update overnight market data"
-          git push
+          if git diff --staged --quiet; then
+            echo "data.json 无变化，跳过提交"
+          else
+            git commit -m "chore: update overnight market data"
+            # 先拉取远程最新提交（若 data.json 冲突则强制保留本地最新抓取的版本），再推送
+            git pull --rebase -X theirs origin main
+            git push
+          fi
